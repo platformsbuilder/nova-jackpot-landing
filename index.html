@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nova Jackpot - Blast Off to Massive Wins</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style>
+    :root {
+      --color-bg-primary: #0B0E14;
+      --color-accent-1: #B92B27;
+      --color-accent-2: #1565C0;
+      --color-accent-3: #00D2FF;
+      --color-cta: #E040FB;
+      --color-text: #FFFFFF;
+      --color-text-muted: #94A3B8;
+      --font-heading: 'Orbitron', sans-serif;
+      --font-body: 'Inter', sans-serif;
+    }
+    body {
+      background-color: var(--color-bg-primary);
+      color: var(--color-text);
+      font-family: var(--font-body);
+    }
+    h1, h2, h3, .font-heading {
+      font-family: var(--font-heading);
+    }
+    .cta-btn {
+      background: linear-gradient(135deg, var(--color-cta), var(--color-accent-2));
+      box-shadow: 0 0 24px rgba(224, 64, 251, 0.4);
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+    }
+    .cta-btn:hover {
+      box-shadow: 0 0 32px rgba(224, 64, 251, 0.6);
+      transform: scale(1.05);
+    }
+    .hero-bg {
+      background: radial-gradient(ellipse at 60% 40%, rgba(21, 101, 192, 0.35) 0%, transparent 60%),
+                  radial-gradient(ellipse at 20% 80%, rgba(185, 43, 39, 0.25) 0%, transparent 50%),
+                  radial-gradient(ellipse at 80% 10%, rgba(0, 210, 255, 0.2) 0%, transparent 50%),
+                  var(--color-bg-primary);
+    }
+    .neon-border {
+      border: 1px solid rgba(0, 210, 255, 0.15);
+    }
+    .ticker-wrap {
+      overflow: hidden;
+      white-space: nowrap;
+    }
+    .ticker-track {
+      display: inline-flex;
+      animation: ticker 28s linear infinite;
+      gap: 3rem;
+    }
+    @keyframes ticker {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .payment-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 1.25rem;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(0,210,255,0.15);
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: var(--color-text);
+      flex-shrink: 0;
+    }
+    .game-card {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(0,210,255,0.15);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .game-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 0 24px rgba(0, 210, 255, 0.2);
+    }
+    .game-card img {
+      width: 100%;
+      aspect-ratio: 16/10;
+      object-fit: cover;
+      display: block;
+    }
+    .game-card-label {
+      padding: 0.6rem 0.9rem;
+      font-family: var(--font-heading);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .feature-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(0,210,255,0.15);
+      border-radius: 12px;
+      padding: 1.5rem;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: box-shadow 0.3s;
+    }
+    .feature-card:hover {
+      box-shadow: 0 0 28px rgba(224, 64, 251, 0.15);
+    }
+    .feature-icon {
+      font-size: 2.5rem;
+      background: linear-gradient(135deg, var(--color-cta), var(--color-accent-3));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .offer-box {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(224, 64, 251, 0.4);
+      border-radius: 16px;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 0 40px rgba(224, 64, 251, 0.12);
+    }
+    .offer-line {
+      font-family: var(--font-heading);
+      font-weight: 900;
+    }
+    .mobile-menu {
+      display: none;
+    }
+    .mobile-menu.open {
+      display: block;
+    }
+    #hamburger-check:checked ~ .mobile-menu {
+      display: block;
+    }
+    .tab-btn {
+      padding: 0.5rem 1.25rem;
+      border-radius: 9999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+      border: 1px solid rgba(0,210,255,0.2);
+      color: var(--color-text-muted);
+      background: transparent;
+    }
+    .tab-btn.active, .tab-btn:hover {
+      background: linear-gradient(135deg, var(--color-cta), var(--color-accent-2));
+      color: #fff;
+      border-color: transparent;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════ NAV ═══════════════════════════════════════ -->
+<nav class="fixed top-0 left-0 right-0 z-50" style="background: rgba(11,14,20,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,210,255,0.1);">
+  <div style="max-width:1200px; margin:0 auto; padding:0 1.5rem; display:flex; align-items:center; justify-content:space-between; height:64px;">
+    <!-- Logo -->
+    <a href="#hero" style="font-family:var(--font-heading); font-weight:900; font-size:1.25rem; letter-spacing:0.08em; color:var(--color-accent-3); text-decoration:none;">
+      NOVA<span style="color:var(--color-cta);">JACKPOT</span>
+    </a>
+
+    <!-- Desktop nav -->
+    <div class="hidden md:flex" style="gap:2rem; align-items:center;">
+      <a href="#games" style="color:var(--color-text-muted); text-decoration:none; font-size:0.9rem; font-weight:500; transition:color 0.2s;" onmouseover="this.style.color='var(--color-accent-3)'" onmouseout="this.style.color='var(--color-text-muted)'">Games</a>
+      <a href="#why-nova" style="color:var(--color-text-muted); text-decoration:none; font-size:0.9rem; font-weight:500; transition:color 0.2s;" onmouseover="this.style.color='var(--color-accent-3)'" onmouseout="this.style.color='var(--color-text-muted)'">Features</a>
+      <a href="#payments" style="color:var(--color-text-muted); text-decoration:none; font-size:0.9rem; font-weight:500; transition:color 0.2s;" onmouseover="this.style.color='var(--color-accent-3)'" onmouseout="this.style.color='var(--color-text-muted)'">Payments</a>
+      <a href="#" style="padding:0.45rem 1.25rem; border:1px solid rgba(0,210,255,0.4); border-radius:9999px; color:var(--color-accent-3); text-decoration:none; font-size:0.85rem; font-weight:700; transition:all 0.2s;">LOG IN</a>
+      <a href="#" class="cta-btn rounded-full" style="padding:0.45rem 1.5rem; color:#fff; text-decoration:none; font-size:0.85rem; font-weight:700;">SIGN UP</a>
+    </div>
+
+    <!-- Hamburger (mobile) -->
+    <label for="hamburger-check" class="md:hidden" style="cursor:pointer; color:var(--color-accent-3);">
+      <span class="material-symbols-outlined" style="font-size:1.8rem;">menu</span>
+    </label>
+  </div>
+
+  <!-- Mobile menu toggle -->
+  <input type="checkbox" id="hamburger-check" style="display:none;" />
+  <div class="mobile-menu md:hidden" style="background:rgba(11,14,20,0.98); padding:1rem 1.5rem; border-top:1px solid rgba(0,210,255,0.1);">
+    <a href="#games" style="display:block; padding:0.75rem 0; color:var(--color-text); text-decoration:none; border-bottom:1px solid rgba(255,255,255,0.05);">Games</a>
+    <a href="#why-nova" style="display:block; padding:0.75rem 0; color:var(--color-text); text-decoration:none; border-bottom:1px solid rgba(255,255,255,0.05);">Features</a>
+    <a href="#payments" style="display:block; padding:0.75rem 0; color:var(--color-text); text-decoration:none; border-bottom:1px solid rgba(255,255,255,0.05);">Payments</a>
+    <div style="display:flex; gap:1rem; margin-top:1rem;">
+      <a href="#" style="flex:1; text-align:center; padding:0.6rem; border:1px solid rgba(0,210,255,0.4); border-radius:9999px; color:var(--color-accent-3); text-decoration:none; font-size:0.85rem; font-weight:700;">LOG IN</a>
+      <a href="#" class="cta-btn rounded-full" style="flex:1; text-align:center; padding:0.6rem; color:#fff; text-decoration:none; font-size:0.85rem; font-weight:700;">SIGN UP</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════ HERO ═══════════════════════════════════════ -->
+<header id="hero" class="hero-bg" style="padding-top:120px; padding-bottom:80px;" data-aos="fade-in">
+  <div style="max-width:1200px; margin:0 auto; padding:0 1.5rem; display:grid; grid-template-columns:1fr; gap:3rem; align-items:center;">
+    <!-- Hero image -->
+    <div style="width:100%; border-radius:16px; overflow:hidden; order:-1;">
+      <img
+        src="https://images.pexels.com/photos/24643920/pexels-photo-24643920.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+        alt="Vibrant casino floor with colorful slot machines and bright lights capturing a lively gaming atmosphere."
+        loading="lazy"
+        style="width:100%; max-height:380px; object-fit:cover; border-radius:16px; border:1px solid rgba(0,210,255,0.15);"
+      />
+    </div>
+
+    <!-- Hero copy + offer box -->
+    <div style="text-align:center;">
+      <h1 data-aos="fade-up" data-aos-delay="100" style="font-size:clamp(2.2rem,6vw,4rem); font-weight:900; line-height:1.1; margin-bottom:1rem; text-transform:uppercase; letter-spacing:0.04em;">
+        BLAST OFF TO<br /><span style="color:var(--color-accent-3);">MASSIVE WINS</span>
+      </h1>
+      <p data-aos="fade-up" data-aos-delay="200" style="font-size:1.1rem; color:var(--color-text-muted); max-width:580px; margin:0 auto 2rem; line-height:1.7;">
+        Join the Nova Galaxy today. Claim your stellar welcome package and explore over 5,000 top-tier games.
+      </p>
+
+      <!-- Offer box -->
+      <div class="offer-box" data-aos="fade-up" data-aos-delay="300" style="max-width:500px; margin:0 auto 2rem; padding:2rem 2.5rem;">
+        <div class="offer-line" style="font-size:clamp(1.4rem,4vw,2rem); color:var(--color-accent-3); margin-bottom:0.5rem;">100% MATCH UP TO &euro;500</div>
+        <div class="offer-line" style="font-size:clamp(1.1rem,3vw,1.5rem); color:var(--color-cta); margin-bottom:0.5rem;">+ 200 FREE SPINS</div>
+        <div class="offer-line" style="font-size:clamp(0.95rem,2.5vw,1.25rem); color:#fff; margin-bottom:1.5rem;">+ 1 FREE BONUS CRAB</div>
+        <a href="#" class="cta-btn rounded-full hover:scale-105" style="display:inline-block; padding:1rem 3rem; color:#fff; text-decoration:none; font-family:var(--font-heading); font-size:1rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;">
+          CLAIM YOUR BONUS
+        </a>
+      </div>
+
+      <!-- Trust badges -->
+      <div data-aos="fade-up" data-aos-delay="400" style="display:flex; justify-content:center; gap:1.5rem; flex-wrap:wrap; margin-top:1rem;">
+        <span style="display:flex; align-items:center; gap:0.4rem; color:var(--color-text-muted); font-size:0.85rem;">
+          <span class="material-symbols-outlined" style="font-size:1rem; color:var(--color-accent-3);">bolt</span>
+          Fast Payouts
+        </span>
+        <span style="display:flex; align-items:center; gap:0.4rem; color:var(--color-text-muted); font-size:0.85rem;">
+          <span class="material-symbols-outlined" style="font-size:1rem; color:var(--color-accent-3);">support_agent</span>
+          24/7 Support
+        </span>
+        <span style="display:flex; align-items:center; gap:0.4rem; color:var(--color-text-muted); font-size:0.85rem;">
+          <span class="material-symbols-outlined" style="font-size:1rem; color:var(--color-accent-3);">currency_bitcoin</span>
+          Crypto Friendly
+        </span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════ PAYMENTS ═══════════════════════════════════════ -->
+<section id="payments" style="padding:4rem 0; border-top:1px solid rgba(0,210,255,0.08); border-bottom:1px solid rgba(0,210,255,0.08);">
+  <div style="max-width:1200px; margin:0 auto; padding:0 1.5rem; text-align:center; margin-bottom:2rem;">
+    <p style="font-family:var(--font-heading); font-size:0.8rem; letter-spacing:0.1em; color:var(--color-text-muted); text-transform:uppercase;">Instant Deposits &amp; Stellar Withdrawals</p>
+  </div>
+  <div class="ticker-wrap">
+    <div class="ticker-track">
+      <!-- First set -->
+      <span class="payment-logo"><span class="material-symbols-outlined" style="color:#F7931A; font-size:1rem;">currency_bitcoin</span> Bitcoin</span>
+      <span class="payment-logo"><span class="material-symbols-outlined" style="color:#627EEA; font-size:1rem;">token</span> Ethereum</span>
+      <span class="payment-logo"><span class="material-symbols-outlined" style="color:#26A17B; font-size:1rem;">attach_money</span> USDT</span>
+      <span class="payment-logo"><span class="material-symbols-outlined" style="color:#1A1F71; font-size:1rem;">credit_card</span> Visa</span>
+      <span class="payment-logo"><span class="material-symbols-outlined" style="color:#EB001B; font-size:1rem;">credit_card</span> Mastercard</span>
+      <span class="payment-logo"><span class="material-symbols-outlined" style="color:#888; font-size:1rem;">phone_iphone</span> Apple Pay</span>
+      <span class="payment-logo"><span class="material-symbols-outlined" style="color:#862165; font-size:1rem;">account_balance_wallet</span> Skrill</span>
+      <span class="payment-logo"><span class="material-symbols-outlined" style="color:#009BE1; font-size:1rem;">account_balance_wallet</span> Neteller</span>
+      <!-- Duplicate for seamless loop -->
+      <span class="payment-logo"><span class="material-symbols-outlined" style="color:#F7931A; font-size:1rem;">currency_bitcoin</span> Bitcoin</span>
+      <span class="payment-logo"><span class="material-symbols-outlined" style="color:#627EEA; font-size:1rem;">token</span> Ethereum</span>
+      <span class="payment-logo"><span class="material-symbols-outlined" style="color:#26A17B; font-size:1rem;">attach_money</span> USDT</span>
+      <span class="payment-logo"><span class="material-symbols-outlined" style="color:#1A1F71; font-size:1rem;">credit_card</span> Visa</span>
+      <span class="payment-logo"><span class="material-symbols-outlined" style="color:#EB001B; font-size:1rem;">credit_card</span> Mastercard</span>
+      <span class="payment-logo"><span class="material-symbols-outlined" style="color:#888; font-size:1rem;">phone_iphone</span> Apple Pay</span>
+      <span class="payment-logo"><span class="material-symbols-outlined" style="color:#862165; font-size:1rem;">account_balance_wallet</span> Skrill</span>
+      <span class="payment-logo"><span class="material-symbols-outlined" style="color:#009BE1; font-size:1rem;">account_balance_wallet</span> Neteller</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ GAMES ═══════════════════════════════════════ -->
+<section id="games" style="padding:5rem 0;">
+  <div style="max-width:1200px; margin:0 auto; padding:0 1.5rem;">
+    <h2 data-aos="fade-up" style="font-size:clamp(1.8rem,4vw,2.5rem); font-weight:700; text-align:center; margin-bottom:0.5rem; text-transform:uppercase; letter-spacing:0.05em;">
+      EXPLORE THE <span style="color:var(--color-accent-3);">CASINO GALAXY</span>
+    </h2>
+    <p data-aos="fade-up" data-aos-delay="100" style="text-align:center; color:var(--color-text-muted); margin-bottom:2rem;">Thousands of games. One stellar destination.</p>
+
+    <!-- Tabs -->
+    <div data-aos="fade-up" data-aos-delay="150" style="display:flex; justify-content:center; gap:0.75rem; flex-wrap:wrap; margin-bottom:2.5rem;">
+      <button class="tab-btn active">&#127920; Top Slots</button>
+      <button class="tab-btn">&#128308; Live Casino</button>
+      <button class="tab-btn">&#128176; Jackpots</button>
+      <button class="tab-btn">&#9917; Sportsbook</button>
+    </div>
+
+    <!-- 4x2 Game Grid -->
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:1rem;" id="game-grid">
+      <div class="game-card" data-aos="fade-up" data-aos-delay="100">
+        <img src="https://images.pexels.com/photos/29790832/pexels-photo-29790832.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Colorful slot machines lined up in a casino with neon lights and jackpot displays." loading="lazy" />
+        <div class="game-card-label">Starburst</div>
+      </div>
+      <div class="game-card" data-aos="fade-up" data-aos-delay="150">
+        <img src="https://images.pexels.com/photos/29825624/pexels-photo-29825624.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Colorful casino game machine featuring Las Vegas theme with coins and poker cards." loading="lazy" />
+        <div class="game-card-label">Gates of Olympus</div>
+      </div>
+      <div class="game-card" data-aos="fade-up" data-aos-delay="200">
+        <img src="https://images.pexels.com/photos/10002074/pexels-photo-10002074.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="A breathtaking cosmic explosion with vibrant colors and stars in deep space." loading="lazy" />
+        <div class="game-card-label">Reactoonz</div>
+      </div>
+      <div class="game-card" data-aos="fade-up" data-aos-delay="250">
+        <img src="https://images.pexels.com/photos/7267491/pexels-photo-7267491.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="A detailed image showcasing a stack of Bitcoin cryptocurrency coins on a black background." loading="lazy" />
+        <div class="game-card-label">Sweet Bonanza</div>
+      </div>
+      <div class="game-card" data-aos="fade-up" data-aos-delay="300">
+        <img src="https://images.pexels.com/photos/5920856/pexels-photo-5920856.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="A man enjoying a win at a casino table, holding cash with a counting machine and a drink nearby." loading="lazy" />
+        <div class="game-card-label">Crazy Time</div>
+      </div>
+      <div class="game-card" data-aos="fade-up" data-aos-delay="350">
+        <img src="https://images.pexels.com/photos/9071726/pexels-photo-9071726.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Two friends play mobile games indoors, focusing intently on their smartphones." loading="lazy" />
+        <div class="game-card-label">Lightning Roulette</div>
+      </div>
+      <div class="game-card" data-aos="fade-up" data-aos-delay="400">
+        <img src="https://images.pexels.com/photos/29790832/pexels-photo-29790832.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Colorful slot machines lined up in a casino with neon lights and jackpot displays." loading="lazy" />
+        <div class="game-card-label">Mega Moolah</div>
+      </div>
+      <div class="game-card" data-aos="fade-up" data-aos-delay="450">
+        <img src="https://images.pexels.com/photos/3770000/pexels-photo-3770000.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940" alt="Thrilled individual celebrating success while using a laptop on a blue sofa indoors." loading="lazy" />
+        <div class="game-card-label">Book of Dead</div>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:2.5rem;" data-aos="fade-up">
+      <a href="#" class="cta-btn rounded-full" style="display:inline-block; padding:0.9rem 2.5rem; color:#fff; text-decoration:none; font-family:var(--font-heading); font-size:0.9rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;">
+        VIEW ALL 5,000+ GAMES
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ WHY NOVA ═══════════════════════════════════════ -->
+<section id="why-nova" style="padding:5rem 0; background:radial-gradient(ellipse at 50% 0%, rgba(0,210,255,0.06) 0%, transparent 70%);">
+  <div style="max-width:1200px; margin:0 auto; padding:0 1.5rem;">
+    <h2 data-aos="fade-up" style="font-size:clamp(1.8rem,4vw,2.5rem); font-weight:700; text-align:center; margin-bottom:0.5rem; text-transform:uppercase; letter-spacing:0.05em;">
+      WHY CHOOSE <span style="color:var(--color-cta);">NOVA JACKPOT?</span>
+    </h2>
+    <p data-aos="fade-up" data-aos-delay="100" style="text-align:center; color:var(--color-text-muted); margin-bottom:3rem;">Three reasons players blast off and never look back.</p>
+
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:1.5rem;" id="features-grid">
+      <!-- Feature 1: Bonus Crab -->
+      <div class="feature-card backdrop-blur-md" data-aos="fade-up" data-aos-delay="100">
+        <div style="margin-bottom:1rem;">
+          <span class="material-symbols-outlined feature-icon">emoji_nature</span>
+        </div>
+        <img
+          src="https://images.pexels.com/photos/29825624/pexels-photo-29825624.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          alt="Colorful casino game machine featuring Las Vegas theme with coins and poker cards."
+          loading="lazy"
+          style="width:100%; border-radius:8px; margin-bottom:1rem; object-fit:cover; height:140px;"
+        />
+        <h3 style="font-family:var(--font-heading); font-size:1rem; font-weight:700; margin-bottom:0.6rem; color:var(--color-accent-3); text-transform:uppercase; letter-spacing:0.05em;">The Bonus Crab</h3>
+        <p style="color:var(--color-text-muted); font-size:0.9rem; line-height:1.7;">Try your luck on our exclusive real-time claw machine to win bonus money, free spins, and coins!</p>
+      </div>
+
+      <!-- Feature 2: VIP Universe -->
+      <div class="feature-card backdrop-blur-md" data-aos="fade-up" data-aos-delay="200">
+        <div style="margin-bottom:1rem;">
+          <span class="material-symbols-outlined feature-icon">rocket_launch</span>
+        </div>
+        <img
+          src="https://images.pexels.com/photos/10002074/pexels-photo-10002074.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          alt="A breathtaking cosmic explosion with vibrant colors and stars in deep space."
+          loading="lazy"
+          style="width:100%; border-radius:8px; margin-bottom:1rem; object-fit:cover; height:140px;"
+        />
+        <h3 style="font-family:var(--font-heading); font-size:1rem; font-weight:700; margin-bottom:0.6rem; color:var(--color-cta); text-transform:uppercase; letter-spacing:0.05em;">VIP Universe</h3>
+        <p style="color:var(--color-text-muted); font-size:0.9rem; line-height:1.7;">Rank up your VIP status for higher withdrawal limits, weekly cashback, and a personal account manager.</p>
+      </div>
+
+      <!-- Feature 3: Light-Speed Payouts -->
+      <div class="feature-card backdrop-blur-md" data-aos="fade-up" data-aos-delay="300">
+        <div style="margin-bottom:1rem;">
+          <span class="material-symbols-outlined feature-icon">speed</span>
+        </div>
+        <img
+          src="https://images.pexels.com/photos/7267491/pexels-photo-7267491.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
+          alt="A detailed image showcasing a stack of Bitcoin cryptocurrency coins on a black background."
+          loading="lazy"
+          style="width:100%; border-radius:8px; margin-bottom:1rem; object-fit:cover; height:140px;"
+        />
+        <h3 style="font-family:var(--font-heading); font-size:1rem; font-weight:700; margin-bottom:0.6rem; color:var(--color-accent-3); text-transform:uppercase; letter-spacing:0.05em;">Light-Speed Payouts</h3>
+        <p style="color:var(--color-text-muted); font-size:0.9rem; line-height:1.7;">Win big and cash out instantly. We support top cryptocurrencies and major fiat payment methods.</p>
+      </div>
+    </div>
+
+    <!-- Repeat CTA -->
+    <div style="text-align:center; margin-top:3rem;" data-aos="fade-up">
+      <a href="#" class="cta-btn rounded-full" style="display:inline-block; padding:1rem 3rem; color:#fff; text-decoration:none; font-family:var(--font-heading); font-size:1rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;">
+        CLAIM YOUR BONUS
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ FAQ ═══════════════════════════════════════ -->
+<section style="padding:5rem 0; border-top:1px solid rgba(0,210,255,0.08);">
+  <div style="max-width:800px; margin:0 auto; padding:0 1.5rem;">
+    <h2 data-aos="fade-up" style="font-size:clamp(1.6rem,4vw,2.2rem); font-weight:700; text-align:center; margin-bottom:0.5rem; text-transform:uppercase; letter-spacing:0.05em;">
+      FREQUENTLY ASKED <span style="color:var(--color-accent-3);">QUESTIONS</span>
+    </h2>
+    <p data-aos="fade-up" data-aos-delay="100" style="text-align:center; color:var(--color-text-muted); margin-bottom:2.5rem;">Everything you need to know before blasting off.</p>
+
+    <details data-aos="fade-up" data-aos-delay="100" style="margin-bottom:1rem; background:rgba(255,255,255,0.04); border:1px solid rgba(0,210,255,0.15); border-radius:12px; padding:1rem 1.25rem;">
+      <summary style="cursor:pointer; font-family:var(--font-heading); font-size:0.9rem; font-weight:700; letter-spacing:0.03em; list-style:none; display:flex; justify-content:space-between; align-items:center;">
+        How do I claim the welcome bonus?
+        <span class="material-symbols-outlined" style="color:var(--color-accent-3); flex-shrink:0;">expand_more</span>
+      </summary>
+      <p style="margin-top:0.75rem; color:var(--color-text-muted); font-size:0.9rem; line-height:1.7;">Register your account, make your first deposit of at least &euro;20, and the 100% match bonus up to &euro;500 plus 200 free spins will be credited automatically. The Free Bonus Crab is unlocked after your first deposit.</p>
+    </details>
+
+    <details data-aos="fade-up" data-aos-delay="150" style="margin-bottom:1rem; background:rgba(255,255,255,0.04); border:1px solid rgba(0,210,255,0.15); border-radius:12px; padding:1rem 1.25rem;">
+      <summary style="cursor:pointer; font-family:var(--font-heading); font-size:0.9rem; font-weight:700; letter-spacing:0.03em; list-style:none; display:flex; justify-content:space-between; align-items:center;">
+        Which cryptocurrencies are accepted?
+        <span class="material-symbols-outlined" style="color:var(--color-accent-3); flex-shrink:0;">expand_more</span>
+      </summary>
+      <p style="margin-top:0.75rem; color:var(--color-text-muted); font-size:0.9rem; line-height:1.7;">Nova Jackpot accepts Bitcoin (BTC), Ethereum (ETH), and USDT (TRC-20 &amp; ERC-20). Crypto deposits are processed instantly with zero fees.</p>
+    </details>
+
+    <details data-aos="fade-up" data-aos-delay="200" style="margin-bottom:1rem; background:rgba(255,255,255,0.04); border:1px solid rgba(0,210,255,0.15); border-radius:12px; padding:1rem 1.25rem;">
+      <summary style="cursor:pointer; font-family:var(--font-heading); font-size:0.9rem; font-weight:700; letter-spacing:0.03em; list-style:none; display:flex; justify-content:space-between; align-items:center;">
+        What is the Bonus Crab?
+        <span class="material-symbols-outlined" style="color:var(--color-accent-3); flex-shrink:0;">expand_more</span>
+      </summary>
+      <p style="margin-top:0.75rem; color:var(--color-text-muted); font-size:0.9rem; line-height:1.7;">The Bonus Crab is Nova Jackpot's exclusive claw machine mini-game. Use your daily Bonus Crab attempts to grab prizes including bonus money, free spins, and Nova coins that can be redeemed in the VIP store.</p>
+    </details>
+
+    <details data-aos="fade-up" data-aos-delay="250" style="margin-bottom:1rem; background:rgba(255,255,255,0.04); border:1px solid rgba(0,210,255,0.15); border-radius:12px; padding:1rem 1.25rem;">
+      <summary style="cursor:pointer; font-family:var(--font-heading); font-size:0.9rem; font-weight:700; letter-spacing:0.03em; list-style:none; display:flex; justify-content:space-between; align-items:center;">
+        How fast are withdrawals processed?
+        <span class="material-symbols-outlined" style="color:var(--color-accent-3); flex-shrink:0;">expand_more</span>
+      </summary>
+      <p style="margin-top:0.75rem; color:var(--color-text-muted); font-size:0.9rem; line-height:1.7;">Crypto withdrawals are processed within 1 hour. Fiat withdrawals via Skrill and Neteller are processed within 24 hours. VIP players enjoy priority processing with same-day payouts guaranteed.</p>
+    </details>
+
+    <details data-aos="fade-up" data-aos-delay="300" style="margin-bottom:1rem; background:rgba(255,255,255,0.04); border:1px solid rgba(0,210,255,0.15); border-radius:12px; padding:1rem 1.25rem;">
+      <summary style="cursor:pointer; font-family:var(--font-heading); font-size:0.9rem; font-weight:700; letter-spacing:0.03em; list-style:none; display:flex; justify-content:space-between; align-items:center;">
+        Is Nova Jackpot licensed and safe?
+        <span class="material-symbols-outlined" style="color:var(--color-accent-3); flex-shrink:0;">expand_more</span>
+      </summary>
+      <p style="margin-top:0.75rem; color:var(--color-text-muted); font-size:0.9rem; line-height:1.7;">Yes. Nova Jackpot operates under a Curacao eGaming license. All games are certified by independent testing labs. Player funds are held in segregated accounts and all transactions are SSL-encrypted.</p>
+    </details>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ FINAL CTA ═══════════════════════════════════════ -->
+<section style="padding:5rem 0; background:radial-gradient(ellipse at 50% 100%, rgba(224,64,251,0.1) 0%, transparent 70%); text-align:center;" data-aos="fade-up">
+  <div style="max-width:700px; margin:0 auto; padding:0 1.5rem;">
+    <h2 style="font-size:clamp(1.8rem,4vw,2.5rem); font-weight:700; margin-bottom:1rem; text-transform:uppercase; letter-spacing:0.05em;">
+      READY TO <span style="color:var(--color-cta);">BLAST OFF?</span>
+    </h2>
+    <p style="color:var(--color-text-muted); margin-bottom:2rem; font-size:1rem; line-height:1.7;">Claim your 100% match up to &euro;500 + 200 Free Spins + 1 Free Bonus Crab now.</p>
+    <a href="#" class="cta-btn rounded-full" style="display:inline-block; padding:1.1rem 3.5rem; color:#fff; text-decoration:none; font-family:var(--font-heading); font-size:1.1rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;">
+      SIGN UP NOW
+    </a>
+    <p style="margin-top:1.25rem; font-size:0.75rem; color:var(--color-text-muted);">18+ only. Terms and conditions apply. Gamble responsibly.</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════ FOOTER ═══════════════════════════════════════ -->
+<footer style="padding:3rem 1.5rem 2rem; border-top:1px solid rgba(0,210,255,0.08);">
+  <div style="max-width:1200px; margin:0 auto;">
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:2rem; margin-bottom:2.5rem;">
+      <div>
+        <div style="font-family:var(--font-heading); font-weight:900; font-size:1.1rem; color:var(--color-accent-3); margin-bottom:0.75rem;">NOVA<span style="color:var(--color-cta);">JACKPOT</span></div>
+        <p style="color:var(--color-text-muted); font-size:0.8rem; line-height:1.7;">Your cosmic gateway to premium online casino entertainment.</p>
+      </div>
+      <div>
+        <p style="font-family:var(--font-heading); font-size:0.75rem; font-weight:700; letter-spacing:0.08em; color:var(--color-text); margin-bottom:0.75rem; text-transform:uppercase;">Navigation</p>
+        <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.4rem;">
+          <li><a href="#games" style="color:var(--color-text-muted); text-decoration:none; font-size:0.85rem;">Games</a></li>
+          <li><a href="#why-nova" style="color:var(--color-text-muted); text-decoration:none; font-size:0.85rem;">Features</a></li>
+          <li><a href="#payments" style="color:var(--color-text-muted); text-decoration:none; font-size:0.85rem;">Payments</a></li>
+          <li><a href="#" style="color:var(--color-text-muted); text-decoration:none; font-size:0.85rem;">VIP Program</a></li>
+        </ul>
+      </div>
+      <div>
+        <p style="font-family:var(--font-heading); font-size:0.75rem; font-weight:700; letter-spacing:0.08em; color:var(--color-text); margin-bottom:0.75rem; text-transform:uppercase;">Responsible Gaming</p>
+        <ul style="list-style:none; padding:0; margin:0; display:flex; flex-direction:column; gap:0.4rem;">
+          <li><a href="#" style="color:var(--color-text-muted); text-decoration:none; font-size:0.85rem;">BeGambleAware.org</a></li>
+          <li><a href="#" style="color:var(--color-text-muted); text-decoration:none; font-size:0.85rem;">GamCare</a></li>
+          <li><a href="#" style="color:var(--color-text-muted); text-decoration:none; font-size:0.85rem;">Self-Exclusion</a></li>
+          <li><a href="#" style="color:var(--color-text-muted); text-decoration:none; font-size:0.85rem;">Deposit Limits</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Compliance bar -->
+    <div style="border-top:1px solid rgba(255,255,255,0.06); padding-top:2rem; display:flex; flex-wrap:wrap; gap:1rem; align-items:center; justify-content:space-between;">
+      <div style="display:flex; gap:1rem; align-items:center; flex-wrap:wrap;">
+        <span style="background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.1); border-radius:6px; padding:0.25rem 0.6rem; font-size:0.75rem; font-weight:700; color:var(--color-text);">18+</span>
+        <span style="font-size:0.75rem; color:var(--color-text-muted);">Curacao eGaming Licensed</span>
+        <span style="font-size:0.75rem; color:var(--color-text-muted);">BeGambleAware</span>
+        <span style="font-size:0.75rem; color:var(--color-text-muted);">GamCare</span>
+      </div>
+      <p style="font-size:0.75rem; color:var(--color-text-muted);">&copy; 2026 Nova Jackpot. All rights reserved.</p>
+    </div>
+
+    <p style="margin-top:1.5rem; font-size:0.72rem; color:var(--color-text-muted); line-height:1.7; text-align:center;">
+      18+ | Gambling can be addictive. Play responsibly. Nova Jackpot operates under a Curacao eGaming license. Terms and conditions apply to all bonus offers. BeGambleAware.org | GamCare. &copy; 2026 Nova Jackpot. All rights reserved.
+    </p>
+  </div>
+</footer>
+
+<!-- ═══════════════════════════════════════ RESPONSIVE ═══════════════════════════════════════ -->
+<style>
+  @media (max-width: 900px) {
+    #game-grid { grid-template-columns: repeat(2, 1fr) !important; }
+    #features-grid { grid-template-columns: 1fr !important; }
+  }
+  @media (max-width: 600px) {
+    #game-grid { grid-template-columns: 1fr !important; }
+    #features-grid { grid-template-columns: 1fr !important; }
+  }
+  @media (min-width: 900px) {
+    #hero-inner { grid-template-columns: 1fr 1fr !important; }
+  }
+</style>
+
+<!-- Tab interactivity -->
+<script>
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+    });
+  });
+</script>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>AOS.init({ duration: 800, once: true });</script>
+</body>
+</html>
